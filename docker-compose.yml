@@ -1,0 +1,38 @@
+name: minipaas
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    command: caddy run --config /etc/caddy/bootstrap.json
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/caddy-bootstrap.json:/etc/caddy/bootstrap.json:ro
+      - caddy_data:/data      # certificates: keep them, or you hit ACME rate limits
+      - caddy_config:/config
+    networks: [minipaas]
+    restart: unless-stopped
+
+  minipaas:
+    build: .
+    env_file: .env
+    volumes:
+      # Root-equivalent access to the host: minipaas starts containers and
+      # runs builds through it. See "Security" in the README.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - minipaas_data:/data
+    networks: [minipaas]
+    depends_on: [caddy]
+    restart: unless-stopped
+
+# App containers join this network too, so Caddy reaches them by name.
+networks:
+  minipaas:
+    name: minipaas
+
+volumes:
+  caddy_data:
+  caddy_config:
+  minipaas_data:

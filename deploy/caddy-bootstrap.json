@@ -1,0 +1,3 @@
+{
+  "admin": { "listen": "0.0.0.0:2019", "origins": ["caddy:2019"] }
+}
