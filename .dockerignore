@@ -1,0 +1,8 @@
+# Keep the build context small and free of host artifacts and secrets.
+.git
+.env
+/bin/
+/data/
+web/node_modules/
+web/dist/
+examples/
