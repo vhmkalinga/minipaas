@@ -43,6 +43,12 @@ type Deployer struct {
 	builds chan struct{} // limits concurrent builds on the box
 	mu     sync.Mutex
 	locks  map[string]*sync.Mutex // one release at a time per app
+
+	// routeMu orders route changes across apps. Rendering the routing table
+	// and recording the new live deploy must happen as one step, or a
+	// concurrent deploy of another app could render a table from before the
+	// promotion and point this app back at the container about to be retired.
+	routeMu sync.Mutex
 }
 
 func New(cfg *config.Config, st *store.Store, dk *docker.Client, router *caddy.Router, hub *logs.Hub) *Deployer {
@@ -251,11 +257,14 @@ func (d *Deployer) release(ctx context.Context, l *logs.Log, app store.App, dep 
 	// Switch traffic. Caddy first: if it refuses the config, nothing has
 	// changed and the old release keeps serving.
 	upstream := fmt.Sprintf("%s:%d", name, app.Port)
-	if err := d.SyncRoutes(ctx, map[string]string{app.Name: upstream}); err != nil {
+	d.routeMu.Lock()
+	if err := d.syncRoutesLocked(ctx, map[string]string{app.Name: upstream}); err != nil {
+		d.routeMu.Unlock()
 		cleanup()
 		return err
 	}
 	prevID, err := d.st.Promote(app.Name, dep.ID)
+	d.routeMu.Unlock()
 	if err != nil {
 		cleanup()
 		return err
@@ -328,6 +337,13 @@ func (d *Deployer) waitHealthy(ctx context.Context, l *logs.Log, id, name string
 // app name to an upstream to use instead of what the store says (the
 // release being switched to, before it is recorded).
 func (d *Deployer) SyncRoutes(ctx context.Context, override map[string]string) error {
+	d.routeMu.Lock()
+	defer d.routeMu.Unlock()
+	return d.syncRoutesLocked(ctx, override)
+}
+
+// syncRoutesLocked is SyncRoutes for callers that hold routeMu.
+func (d *Deployer) syncRoutesLocked(ctx context.Context, override map[string]string) error {
 	var routes []caddy.Route
 	for _, a := range d.st.Apps() {
 		up, ok := override[a.Name]
