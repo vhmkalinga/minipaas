@@ -16,7 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/minipaas/minipaas/internal/store"
+	"github.com/vhmkalinga/minipaas/internal/store"
 )
 
 type Server struct {

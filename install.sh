@@ -5,7 +5,7 @@ set -euo pipefail
 
 : "${DOMAIN:?set DOMAIN, e.g. DOMAIN=paas.example.com}"
 EMAIL="${EMAIL:-}"
-REPO="${REPO:-https://github.com/your-user/minipaas.git}"
+REPO="${REPO:-https://github.com/vhmkalinga/minipaas.git}"
 DIR="${DIR:-/opt/minipaas}"
 
 if ! command -v docker >/dev/null; then

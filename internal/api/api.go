@@ -16,12 +16,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/minipaas/minipaas/internal/config"
-	"github.com/minipaas/minipaas/internal/deploy"
-	"github.com/minipaas/minipaas/internal/docker"
-	"github.com/minipaas/minipaas/internal/gitserver"
-	"github.com/minipaas/minipaas/internal/logs"
-	"github.com/minipaas/minipaas/internal/store"
+	"github.com/vhmkalinga/minipaas/internal/config"
+	"github.com/vhmkalinga/minipaas/internal/deploy"
+	"github.com/vhmkalinga/minipaas/internal/docker"
+	"github.com/vhmkalinga/minipaas/internal/gitserver"
+	"github.com/vhmkalinga/minipaas/internal/logs"
+	"github.com/vhmkalinga/minipaas/internal/store"
 )
 
 type API struct {

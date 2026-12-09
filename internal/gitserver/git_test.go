@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/minipaas/minipaas/internal/store"
+	"github.com/vhmkalinga/minipaas/internal/store"
 )
 
 // The hook installed into repos runs os.Executable() — in tests, this test

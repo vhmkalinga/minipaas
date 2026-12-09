@@ -120,7 +120,7 @@ Use the token as the password. The app is then live at <http://hello.localhost>
    and starts everything:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/your-user/minipaas/main/install.sh | sudo DOMAIN=paas.example.com EMAIL=you@example.com bash
+curl -fsSL https://raw.githubusercontent.com/vhmkalinga/minipaas/main/install.sh | sudo DOMAIN=paas.example.com EMAIL=you@example.com bash
 ```
 
 With `MINIPAAS_TLS=acme`, Caddy gets a Let's Encrypt certificate for the

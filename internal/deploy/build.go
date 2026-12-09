@@ -13,8 +13,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/minipaas/minipaas/internal/logs"
-	"github.com/minipaas/minipaas/internal/store"
+	"github.com/vhmkalinga/minipaas/internal/logs"
+	"github.com/vhmkalinga/minipaas/internal/store"
 )
 
 // build exports the pushed commit into a fresh directory and turns it into

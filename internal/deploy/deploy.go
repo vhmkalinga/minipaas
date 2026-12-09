@@ -26,11 +26,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/minipaas/minipaas/internal/caddy"
-	"github.com/minipaas/minipaas/internal/config"
-	"github.com/minipaas/minipaas/internal/docker"
-	"github.com/minipaas/minipaas/internal/logs"
-	"github.com/minipaas/minipaas/internal/store"
+	"github.com/vhmkalinga/minipaas/internal/caddy"
+	"github.com/vhmkalinga/minipaas/internal/config"
+	"github.com/vhmkalinga/minipaas/internal/docker"
+	"github.com/vhmkalinga/minipaas/internal/logs"
+	"github.com/vhmkalinga/minipaas/internal/store"
 )
 
 type Deployer struct {

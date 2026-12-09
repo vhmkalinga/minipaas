@@ -1,3 +1,3 @@
-module github.com/minipaas/minipaas
+module github.com/vhmkalinga/minipaas
 
 go 1.22
